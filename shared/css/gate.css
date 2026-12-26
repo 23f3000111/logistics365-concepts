@@ -1,0 +1,48 @@
+/* The chooser. One screen, cut in two by the logo's six bands. Corridor lies on top; the bands and Day and night are the sheets under it.
+   --m is where the cut sits. Every sheet moves its own --m a moment later than the last, so the bands stretch while they travel. */
+@property --m { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+:root { --g: clamp(18px, 3.2vw, 56px); --k-top: #5AA7E6; --k-mid: #AED7F6; --k-low: #E6F2FB; --k-glow: #FFF2D8; --k-end: #E6F2FB; }
+body { background: #0A1F49; }
+.gate { position: relative; height: 100vh; height: 100svh; min-height: 380px; overflow: hidden; container-type: size; isolation: isolate; }
+
+/* 34 degrees off upright, as in the logo: half the height times tan 34 */
+.cut { --n: 0; --m: 50%; --s: 33.73cqh; --k: calc(var(--n) * clamp(7px, .72cqw, 13px)); position: absolute; inset: 0; z-index: calc(7 - var(--n)); clip-path: polygon(0 0, calc(var(--m) + var(--s) + var(--k)) 0, calc(var(--m) - var(--s) + var(--k)) 100%, 0 100%); transition: --m 1s var(--out); animation: gate-open 1.7s var(--out) calc(.12s + (6 - var(--n)) * 55ms) backwards; }
+@keyframes gate-open { from { --m: -42%; } }
+.bd { background: var(--c); pointer-events: none; }
+[data-at="a"] .cut { --m: 54%; transition-delay: calc((6 - var(--n)) * 26ms); } [data-at="b"] .cut { --m: 46%; transition-delay: calc(var(--n) * 26ms); }
+[data-at="to-a"] .cut { --m: 142%; transition: --m .66s cubic-bezier(.6, 0, .3, 1) calc((6 - var(--n)) * 20ms); } [data-at="to-b"] .cut { --m: -42%; transition: --m .66s cubic-bezier(.6, 0, .3, 1) calc(var(--n) * 20ms); }
+
+.gt { position: absolute; z-index: 9; left: var(--g); top: 16px; padding: 0 22px 0 20px; border-radius: 20px; transition: opacity .25s; } .gt h1 { display: flex; align-items: center; gap: 16px; height: 56px; font-family: "Alan Sans", system-ui, sans-serif; font-size: 1rem; font-weight: 560; letter-spacing: -.005em; line-height: 1.2; } .gt img { width: auto; height: 27px; } .gt span { padding-left: 16px; border-left: 1.5px solid var(--line); }
+.gf { position: absolute; z-index: 9; left: var(--g); bottom: 20px; padding: 9px 16px 10px; border-radius: 16px; font-family: "Alan Sans", system-ui, sans-serif; font-size: .88rem; line-height: 1.45; font-weight: 500; background: rgba(243, 248, 253, .84); transition: opacity .25s; } .gf a { font-weight: 620; color: var(--link); text-underline-offset: .22em; }
+.all { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+
+/* ------------------------------------------------------------------ Corridor */
+.ga { background: linear-gradient(180deg, #6FA9DE, #CFE2F1 70%, #9FA3A0); color: #0E2C55; }
+.ga-p { position: absolute; left: 0; top: 0; bottom: 0; width: calc(54% + 34cqh); } .ga-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 100%; }
+.ga-p .wipe { --t: 0; clip-path: polygon(0 0, calc(var(--t) * (100% + 67.46cqh)) 0, calc(var(--t) * (100% + 67.46cqh) - 67.46cqh) 100%, 0 100%); }
+.ga-p::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 62% at 12% 28%, rgba(224, 239, 251, .62), rgba(224, 239, 251, 0)); pointer-events: none; }
+.ga > .full { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s; } [data-at="to-a"] .ga > .full { opacity: 1; }
+.ga-t { position: absolute; z-index: 2; left: var(--g); top: clamp(92px, 16.4cqh, 190px); width: min(26ch, 42cqw); font-size: clamp(1.02rem, 1.34cqw, 1.36rem); line-height: 1.45; pointer-events: none; transition: opacity .2s; } .ga-t h2 { font-family: "Alan Sans", system-ui, sans-serif; font-size: clamp(2.9rem, min(6.4cqw, 13.4cqh), 7.6rem); font-weight: 690; letter-spacing: -.045em; line-height: .94; margin-left: -.04em; } .ga-t p { margin: .7em 0 1.05em; font-weight: 520; } .ga-t .lg, .gb-t .lg { pointer-events: auto; font-size: 1.04rem; }
+
+/* ------------------------------------------------------------------ Day and night: sky colours are set from shared/js/day.js */
+.gb { --font: "L365 Sans", system-ui, sans-serif; --liquid: linear-gradient(98deg, #17803A 2%, #1C7370 52%, #2A62AA 102%); font-family: var(--font); position: absolute; inset: 0; z-index: 0; color: var(--text); background: linear-gradient(180deg, var(--k-top), var(--k-mid) 27%, var(--k-low) 50%, var(--k-end) 67%); transition: color .35s; } .gb[data-dark="1"] { --text: #fff; }
+.gb-s { --cx: 78.5cqw; --cy: 37cqh; position: absolute; inset: 0; overflow: hidden; } .gb-s i { position: absolute; border-radius: 50%; left: var(--cx); top: var(--cy); }
+.gb-s .gb-n { inset: 0; border-radius: 0; opacity: var(--n, 0); background-image: radial-gradient(1.2px 1.2px at 22px 34px, #fff, transparent), radial-gradient(1px 1px at 118px 96px, rgba(255, 255, 255, .8), transparent), radial-gradient(1.6px 1.6px at 204px 22px, #DCE8FF, transparent), radial-gradient(1px 1px at 296px 138px, rgba(255, 255, 255, .7), transparent), radial-gradient(1.3px 1.3px at 344px 60px, #fff, transparent), radial-gradient(1px 1px at 60px 176px, rgba(255, 255, 255, .6), transparent), radial-gradient(1.1px 1.1px at 248px 208px, rgba(255, 255, 255, .8), transparent); background-size: 380px 260px; -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 60%); mask-image: linear-gradient(180deg, #000 10%, transparent 60%); }
+.gb-g { width: 92cqh; height: 92cqh; margin: -46cqh 0 0 -46cqh; transform: translate(var(--lx, 0px), var(--ly, -30cqh)); background: radial-gradient(closest-side, var(--k-glow), transparent); opacity: calc(.66 - var(--n, 0) * .40); mix-blend-mode: screen; }
+.gb-sun, .gb-moon { width: 46px; height: 46px; margin: -23px 0 0 -23px; } .gb-sun { transform: translate(var(--sx, 0px), var(--sy, -30cqh)); opacity: var(--so, 1); background: radial-gradient(circle at 36% 30%, #FFFEF4, #FFE093 48%, #FFB648); box-shadow: 0 0 44px 12px rgba(255, 205, 120, .75); } .gb-moon { transform: translate(var(--ox, 0px), var(--oy, 30cqh)); opacity: var(--oo, 0); background: radial-gradient(circle at 34% 30%, #fff, #E3EBF8 52%, #B4C4E4); box-shadow: -7px -4px 0 0 rgba(52, 84, 146, .55) inset, 0 0 34px 8px rgba(170, 196, 245, .5); }
+.gb-p { position: absolute; left: 78.5cqw; top: 37cqh; width: min(56cqw, 104cqh, 1300px); aspect-ratio: 1.4; transform: translate(-50%, -50%); pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% 76%, 56% 77%, 36% 81%, 28% 86%, 0 86%); /* without the lowest cloud: the name sits there */ } .gb-p img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gb-t { position: absolute; z-index: 2; right: var(--g); bottom: 22px; width: min(33ch, 46cqw); text-align: right; font-size: clamp(1rem, 1.28cqw, 1.3rem); line-height: 1.45; pointer-events: none; transition: opacity .2s; } .gb-t h2 { font-family: "L365 Semi", "L365 Sans", system-ui, sans-serif; font-size: clamp(2.3rem, min(4.9cqw, 10.8cqh), 5.9rem); font-weight: 660; letter-spacing: -.042em; line-height: .98; white-space: nowrap; display: flex; justify-content: flex-end; } .gb-t p { margin: .6em 0 .95em; font-weight: 450; } .gb-t time { display: inline-block; min-width: 2.7em; text-align: center; font-weight: 640; }
+[data-at^="to-"] :is(.gt, .gf, .ga-t, .gb-t) { opacity: 0; }
+
+/* ------------------------------------------------------------------ upright screens: one above the other, and the bands change lanes across the middle */
+@media (max-aspect-ratio: 1/1) {
+  .gate { min-height: 740px; }
+  .cut { --m: 47.5%; --d: 4.6cqh; --e: 3.1cqh; --k: calc(var(--n) * 6px); clip-path: polygon(0 0, 100% 0, 100% calc(var(--m) - var(--d) + var(--k)), calc(50% + var(--e)) calc(var(--m) - var(--d) + var(--k)), calc(50% - var(--e)) calc(var(--m) + var(--d) + var(--k)), 0 calc(var(--m) + var(--d) + var(--k))); }
+  [data-at="a"] .cut { --m: 49%; } [data-at="b"] .cut { --m: 46%; }
+  .gt { top: 12px; padding: 0 18px 0 16px; } .gt h1 { height: 50px; font-size: .95rem; gap: 13px; } .gt img { height: 23px; } .gt span { padding-left: 13px; }
+  .ga-p { width: 100%; bottom: auto; height: 55cqh; } .ga-t { top: 80px; width: min(34ch, 100cqw - var(--g) * 2); font-size: clamp(1.02rem, 2.5cqw, 1.4rem); } .ga-t h2 { font-size: clamp(2.7rem, min(11cqw, 7.4cqh), 6.4rem); } .ga-t p { margin: .45em 0 .8em; }
+  .gb { background: linear-gradient(180deg, var(--k-top) 40%, var(--k-mid) 52%, var(--k-low) 66%, var(--k-end) 77%); } .gb-s { --cx: 50cqw; --cy: 60cqh; } .gb-s .gb-n { inset: 42% 0 0; } .gb-g { width: 60cqh; height: 60cqh; margin: -30cqh 0 0 -30cqh; } .gb-p { left: 51cqw; top: 61cqh; width: min(108cqw, 47cqh); }
+  .gb-t { bottom: 72px; width: min(36ch, 100cqw - var(--g) * 2); font-size: clamp(1.02rem, 2.4cqw, 1.35rem); } .gb-t h2 { font-size: clamp(2.2rem, min(9cqw, 6cqh), 5.4rem); } .gb-t p { margin: .4em 0 .75em; }
+  .gf { left: 0; right: 0; bottom: 0; padding: 10px var(--g) 12px; border-radius: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .5em; font-size: .84rem; background: rgba(243, 248, 253, .9); }
+}
+@media (max-width: 380px) { .gt { padding: 0 14px; } .gt h1 { font-size: .86rem; gap: 11px; } .gt img { height: 20px; } .gt span { padding-left: 11px; white-space: nowrap; } }

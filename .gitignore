@@ -1,0 +1,14 @@
+# build tools, sources and working notes are not part of the site
+tools/
+source-assets/
+README.md
+CREDITS.md
+# small copies of the photographs that no page uses
+shared/img/photo/*-s.webp
+
+node_modules/
+.work/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
