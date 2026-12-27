@@ -3,7 +3,7 @@
   const L3 = window.L3, { $, $$, h } = L3, calm = L3.calm(), small = innerWidth < 760; if (window.gsap && window.SplitText) gsap.registerPlugin(SplitText);
 
   /* no L3.cover here: pages of this site change at once, with nothing sliding across */
-  L3.liquid(document); L3.smooth(); L3.nav($('.nav'));
+  L3.liquid(document); L3.smooth(); L3.nav($('.nav')); L3.on('leave', () => L3.hero && L3.hero.stop()); L3.on('stay', () => L3.hero && L3.hero.start());
 
   const PAGE = {
     home() { L3.drive(); },

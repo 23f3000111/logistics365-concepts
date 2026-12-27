@@ -38,7 +38,7 @@
   L3.go = (href) => {
     const u = new URL(href, location.href), to = file(u.pathname); if (leaving) return;
     if (to === here) { if (!u.hash) L3.goto(document.body); else if (u.hash !== location.hash) location.hash = u.hash; else dispatchEvent(new Event('hashchange')); return; }
-    if (!L3.cover || L3.calm()) { location.href = u.href; return; } leaving = true; L3.emit('leave'); root.classList.add('is-leaving'); const bar = $('.nav'); bar && bar.classList.remove('is-away');
+    leaving = true; L3.emit('leave'); if (!L3.cover || L3.calm()) { location.href = u.href; setTimeout(undo, 6000); return; } root.classList.add('is-leaving'); const bar = $('.nav'); bar && bar.classList.remove('is-away');
     Promise.race([L3.cover.out(to), new Promise((k) => setTimeout(k, 1800))]).then((css) => { if (css) L3.tab.set('pass', { at: Date.now(), from: here, css }); location.href = u.href; setTimeout(undo, 6000); }); /* a pressed link always leads somewhere, even if the cover never finishes */
   };
   document.addEventListener('click', (e) => {
