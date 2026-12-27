@@ -1,0 +1,53 @@
+﻿PICTURE AND 3D CREDITS
+
+Logistics 365 website concept. The vehicles in company colours are 3D renderings, not photographs of the fleet.
+
+3D MODELS
+All CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), repainted and changed.
+
+"Caminhão Volvo FH 750" by Matheus.Molina
+  https://sketchfab.com/3d-models/314f957331344efcb574b35da7bba99f
+"Semi Trailer" by NoblecatSoft
+  https://sketchfab.com/3d-models/f507a422e9344e76934c5fbf06eb81d7
+"40ft ISO General Container" by Lex713
+  https://sketchfab.com/3d-models/92bf3d3d7ebc45ada55d46637b9b7586
+"Gantry Crane" by alanUscanga
+  https://sketchfab.com/3d-models/76119b46c26f436ba78f4b53c98fc935
+"Cargo ship" by hungry_drifter
+  https://sketchfab.com/3d-models/b7c97df584824ca682d26daabf401f87
+"Train" by Maker Games Studios
+  https://sketchfab.com/3d-models/e3307e04504f4e90a39c326212f5eeba
+"Boeing 747" by jwatts721
+  https://sketchfab.com/3d-models/9ee5c4f627564b5b903822677954fdc2
+"Generic Japan pickup - Low poly model" by Daniel Zhabotinsky
+  https://sketchfab.com/3d-models/ca1962844c344c048d5dd90d5750a610
+
+Ground, metal, plants and skies: Poly Haven, CC0. https://polyhaven.com
+
+PHOTOGRAPHS
+Port of Mombasa, 2015: Kenya Ministry of East African Affairs, Commerce and Tourism, and makeitkenya. Public domain.
+  https://www.flickr.com/photos/132740829@N02/20759199038
+  https://www.flickr.com/photos/132371669@N04/20342706575
+  https://www.flickr.com/photos/132371669@N04/20156063279
+  https://www.flickr.com/photos/132371669@N04/20316446056
+  https://www.flickr.com/photos/132371669@N04/19720062324
+  https://www.flickr.com/photos/132371669@N04/20154637050
+  https://www.flickr.com/photos/132371669@N04/20154637680
+
+Stock: Pexels.
+  https://www.pexels.com/photo/20821680/
+  https://www.pexels.com/photo/2226458/
+  https://www.pexels.com/photo/6595779/
+  https://www.pexels.com/photo/14176540/
+  https://www.pexels.com/photo/14168986/
+  https://www.pexels.com/photo/13766346/
+  https://www.pexels.com/photo/9749472/
+  https://www.pexels.com/photo/4483610/
+  https://www.pexels.com/photo/17229385/
+  https://www.pexels.com/photo/36775090/
+  https://www.pexels.com/photo/6479995/
+  https://www.pexels.com/photo/18954382/
+
+Team portraits, projects and offices: Logistics Three Sixty-Five Limited. https://logistics365.co.ke
+
+Code and typefaces: see js/vendor/LICENCES.txt and fonts/.

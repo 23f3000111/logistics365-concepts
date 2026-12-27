@@ -6,20 +6,19 @@
 <title>Track your cargo | Logistics 365 website concept</title>
 <meta name="description" content="A website concept with sample prices. Follow a job, container or air waybill number on the map, step by step.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#93C6EC">
+<meta name="theme-color" content="#14181F">
 <link rel="icon" href="../shared/img/favicon.png">
 <link rel="apple-touch-icon" href="../shared/img/apple-touch-icon.png">
-<script>try{var p=JSON.parse(sessionStorage.getItem('l365.pass')),r=document.documentElement;if(p&&Date.now()-p.at<8000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){r.className='is-in';for(var k in p.css)r.style.setProperty(k,p.css[k])}}catch(e){}</script>
+<link rel="preload" as="image" href="../shared/img/logo/logo.webp" fetchpriority="high">
 <link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="css/font.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="a" data-page="track">
 <a class="skip" href="#main">Skip to the page</a>
-<div class="pass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
 <header class="nav is-top">
-  <div class="nav-in glass">
-    <a class="nav-l" href="index.html" aria-label="Logistics 365, home"><img src="../shared/img/logo/line.webp" alt="Logistics 365" width="600" height="110"></a>
+  <div class="nav-in dk">
+    <a class="nav-l" href="index.html" aria-label="Logistics 365, home"><img src="../shared/img/logo/logo.webp" alt="Logistics 365" width="640" height="330" decoding="sync"></a>
     <a class="nav-k" href="../index.html" aria-label="Website concept: see both concepts"><span>Website </span><b>concept</b></a>
     <nav aria-label="Main"><a href="services.html">Services</a><button class="nav-c" type="button" aria-label="List all services" aria-expanded="false" aria-controls="mega"></button><a href="quote.html">Quote</a><a href="track.html" class="is-on" aria-current="page">Track</a><a href="work.html">Our work</a><a href="people.html">People</a><a href="contact.html">Contact</a></nav>
     <a class="nav-t num" href="tel:+254725013570">+254 725 013 570</a>
@@ -27,18 +26,18 @@
     <button class="nav-m" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
-<div class="l3-scrim" hidden><div id="menu" class="menu glass" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
+<div class="l3-scrim" hidden><div id="menu" class="menu dk" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
   <button class="menu-x" type="button" data-close aria-label="Close menu"></button>
   <a href="services.html">Services</a><a href="quote.html">Quote</a><a href="track.html" aria-current="page">Track</a><a href="work.html">Our work</a><a href="people.html">People</a><a href="contact.html">Contact</a>
-  <div class="menu-s"><a href="road-freight.html"><span class="i3" data-i="road"></span>Road</a><a href="ocean-freight.html"><span class="i3" data-i="sea"></span>Sea</a><a href="air-freight.html"><span class="i3" data-i="air"></span>Air</a><a href="rail-freight.html"><span class="i3" data-i="rail"></span>Rail</a><a href="fresh-solutions.html"><span class="i3" data-i="fresh"></span>Fresh</a><a href="heavy-lift.html"><span class="i3" data-i="heavy"></span>Heavy lift</a><a href="humanitarian-logistics.html"><span class="i3" data-i="relief"></span>Relief</a><a href="warehousing.html"><span class="i3" data-i="store"></span>Storage</a></div>
+  <div class="menu-s"><a href="road-freight.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg></span>Road</a><a href="ocean-freight.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.06,110.59,208,106.23V56a16,16,0,0,0-16-16H136V24a8,8,0,0,0-16,0V40H64A16,16,0,0,0,48,56v50.23l-13.06,4.36A16,16,0,0,0,24,125.77V152c0,61.54,97.89,86.72,102.06,87.76a8,8,0,0,0,3.88,0C134.11,238.72,232,213.54,232,152V125.77A16,16,0,0,0,221.06,110.59ZM64,56H192v44.9L130.53,80.41a8,8,0,0,0-5.06,0L64,100.9Zm152,96c0,24.91-23.68,43-43.55,53.83A228.13,228.13,0,0,1,128,223.72,226.85,226.85,0,0,1,83.81,206C47.6,186.35,40,165.79,40,152V125.77L120,99.1V168a8,8,0,0,0,16,0V99.1l80,26.67Z"/></svg></span>Sea</a><a href="air-freight.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M185.33,114.21l29.14-27.42.17-.17a32,32,0,0,0-45.26-45.26c0,.06-.11.11-.17.17L141.79,70.67l-83-30.2a8,8,0,0,0-8.39,1.86l-24,24a8,8,0,0,0,1.22,12.31l63.89,42.59L76.69,136H56a8,8,0,0,0-5.65,2.34l-24,24A8,8,0,0,0,29,175.42l36.82,14.73,14.7,36.75.06.16a8,8,0,0,0,13.18,2.47l23.87-23.88A8,8,0,0,0,120,200V179.31l14.76-14.76,42.59,63.89a8,8,0,0,0,12.31,1.22l24-24a8,8,0,0,0,1.86-8.39Zm-.07,97.23-42.59-63.88A8,8,0,0,0,136.8,144c-.27,0-.53,0-.79,0a8,8,0,0,0-5.66,2.35l-24,24A8,8,0,0,0,104,176v20.69L90.93,209.76,79.43,181A8,8,0,0,0,75,176.57l-28.74-11.5L59.32,152H80a8,8,0,0,0,5.66-2.34l24-24a8,8,0,0,0-1.22-12.32L44.56,70.74l13.5-13.49,83.22,30.26a8,8,0,0,0,8.56-2L180.78,52.6A16,16,0,0,1,203.4,75.23l-32.87,30.93a8,8,0,0,0-2,8.56l30.26,83.22Z"/></svg></span>Air</a><a href="rail-freight.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M184,24H72A32,32,0,0,0,40,56V184a32,32,0,0,0,32,32h8L65.6,235.2a8,8,0,1,0,12.8,9.6L100,216h56l21.6,28.8a8,8,0,1,0,12.8-9.6L176,216h8a32,32,0,0,0,32-32V56A32,32,0,0,0,184,24ZM56,120V80h64v40Zm80-40h64v40H136ZM72,40H184a16,16,0,0,1,16,16v8H56V56A16,16,0,0,1,72,40ZM184,200H72a16,16,0,0,1-16-16V136H200v48A16,16,0,0,1,184,200ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm88,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></svg></span>Rail</a><a href="fresh-solutions.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M223.77,150.09a8,8,0,0,1-5.86,9.68l-24.64,6,6.46,24.11a8,8,0,0,1-5.66,9.8A8.25,8.25,0,0,1,192,200a8,8,0,0,1-7.72-5.93l-7.72-28.8L136,141.86v46.83l21.66,21.65a8,8,0,0,1-11.32,11.32L128,203.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L120,188.69V141.86L79.45,165.27l-7.72,28.8A8,8,0,0,1,64,200a8.25,8.25,0,0,1-2.08-.27,8,8,0,0,1-5.66-9.8l6.46-24.11-24.64-6a8,8,0,0,1,3.82-15.54l29.45,7.23L112,128,71.36,104.54l-29.45,7.23A7.85,7.85,0,0,1,40,112a8,8,0,0,1-1.91-15.77l24.64-6L56.27,66.07a8,8,0,0,1,15.46-4.14l7.72,28.8L120,114.14V67.31L98.34,45.66a8,8,0,0,1,11.32-11.32L128,52.69l18.34-18.35a8,8,0,0,1,11.32,11.32L136,67.31v46.83l40.55-23.41,7.72-28.8a8,8,0,0,1,15.46,4.14l-6.46,24.11,24.64,6A8,8,0,0,1,216,112a7.85,7.85,0,0,1-1.91-.23l-29.45-7.23L144,128l40.64,23.46,29.45-7.23A8,8,0,0,1,223.77,150.09Z"/></svg></span>Fresh</a><a href="heavy-lift.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M228.12,17.14a8,8,0,0,0-7.88-.2L102,80H32A16,16,0,0,0,16,96V200a16,16,0,0,0,16,16h88a16,16,0,0,0,16-16V168a7.81,7.81,0,0,0-.34-2.3L113.54,92,216,37.33V160H200v-8a8,8,0,0,0-16,0v8a16,16,0,0,0,16,16h16a16,16,0,0,0,16-16V24A8,8,0,0,0,228.12,17.14ZM98.05,96l19.2,64H64V96ZM48,96v64H32V96ZM32,200h0V176h88v24Z"/></svg></span>Heavy lift</a><a href="humanitarian-logistics.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z"/></svg></span>Relief</a><a href="warehousing.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M240,184h-8V57.9l9.67-2.08a8,8,0,1,0-3.35-15.64l-224,48A8,8,0,0,0,16,104a8.16,8.16,0,0,0,1.69-.18L24,102.47V184H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,99,216,61.33V184H192V128a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40Zm136,53H80V136h96ZM80,168h96v16H80Z"/></svg></span>Storage</a></div>
   <a class="lg lg--fill lg--wide" href="tel:+254725013570">Call +254 725 013 570</a>
 </div></div>
 
 <main id="main">
 <section class="tk" aria-label="Track your cargo">
   <div class="tk-m" id="map"></div>
-  <div class="tk-c glass" id="tk-card" role="region" aria-label="Your shipment">
-    <h1 class="hh">Where is my cargo?</h1>
+  <div class="tk-c" id="tk-card" role="region" aria-label="Your shipment">
+    <h1>Track your cargo</h1>
     <form class="tk-f" id="tk-form" novalidate><label class="sr" for="tk-in">Job, container or air waybill number</label><input class="in" id="tk-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Job, container or air waybill number"><button class="lg lg--fill" type="submit">Track</button><p class="tk-msg" role="alert"></p></form>
     <div id="tk-out" aria-live="polite"></div>
   </div>
@@ -46,12 +45,13 @@
 </section>
 </main>
 
-<footer class="ft"><div class="w ft-w">
-  <a class="ft-l" href="index.html"><img src="../shared/img/logo/logo-rev.webp" alt="Logistics 365, home" width="180" height="110" loading="lazy"></a>
-  <nav aria-label="All services" class="ft-s"><a href="road-freight.html">Road freight</a><a href="ocean-freight.html">Ocean freight</a><a href="air-freight.html">Air freight</a><a href="rail-freight.html">Rail freight</a><a href="fresh-solutions.html">Fresh solutions</a><a href="heavy-lift.html">Heavy lift and project cargo</a><a href="humanitarian-logistics.html">Humanitarian logistics</a><a href="warehousing.html">Warehousing</a></nav>
-  <nav aria-label="All pages" class="ft-e"><a href="quote.html">Quote</a><a href="track.html">Track</a><a href="work.html">Our work</a><a href="people.html">People</a><a href="contact.html">Contact</a></nav>
-  <div class="ft-c"><a class="num" href="tel:+254725013570">+254 725 013 570</a><a href="mailto:info@logistics365.co.ke">info@logistics365.co.ke</a><span><a href="https://www.facebook.com/Logistics365" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/logistics365/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/logistics365-limited/" target="_blank" rel="noopener">LinkedIn</a></span></div>
-  <p>Logistics Three Sixty-Five Limited. This is a website concept: the live site is <a href="https://logistics365.co.ke/" target="_blank" rel="noopener">logistics365.co.ke</a>. Rates and shipments are samples. <a href="../desk.html">Staff: enquiries desk demo</a></p>
+<footer class="ft dk"><div class="w ft-w">
+  <div class="ft-a"><a class="ft-l" href="index.html"><img src="../shared/img/logo/logo.webp" alt="Logistics 365, home" width="640" height="330" loading="lazy"></a><p>Connecting Africa 24/7/365</p></div>
+  <nav aria-label="All services"><h2>Services</h2><a href="road-freight.html">Road freight</a><a href="ocean-freight.html">Ocean freight</a><a href="air-freight.html">Air freight</a><a href="rail-freight.html">Rail freight</a><a href="fresh-solutions.html">Fresh solutions</a><a href="heavy-lift.html">Heavy lift and project cargo</a><a href="humanitarian-logistics.html">Humanitarian logistics</a><a href="warehousing.html">Warehousing</a></nav>
+  <nav aria-label="All pages"><h2>Company</h2><a href="services.html">Services</a><a href="quote.html">Quote</a><a href="track.html">Track</a><a href="work.html">Our work</a><a href="people.html">People</a><a href="contact.html">Contact</a></nav>
+  <div class="ft-c"><h2>Offices</h2><p><b>Mombasa</b>Transpares Building<br>Mombasa - Nairobi Highway<a class="num" href="tel:+254725013570">+254 725 013 570</a></p><p><b>Nairobi</b>Block D, Sameer Business Park<br>Unit D1B, 2nd floor<a class="num" href="tel:+254773708555">+254 773 708 555</a></p><a href="mailto:info@logistics365.co.ke">info@logistics365.co.ke</a></div>
+  <p class="ft-x" aria-hidden="true">Logistics 365</p>
+  <div class="ft-n"><p>Logistics Three Sixty-Five Limited. This is a website concept: the live site is <a href="https://logistics365.co.ke/" target="_blank" rel="noopener">logistics365.co.ke</a>. Prices, times and shipments are samples, and the vehicles in company colours are 3D renderings. <a href="../shared/credits.txt" target="_blank">Picture credits</a></p><p><a href="https://www.facebook.com/Logistics365" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/logistics365/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/logistics365-limited/" target="_blank" rel="noopener">LinkedIn</a><a href="../desk.html">Staff desk demo</a></p></div>
 </div></footer>
 
 <script src="../shared/js/vendor/gsap.min.js" defer></script>
@@ -62,7 +62,7 @@
 <script src="../shared/js/icons.js" defer></script>
 <script src="../shared/js/mapdata.js" defer></script>
 <script src="../shared/js/freight.js" defer></script>
-<script src="../shared/js/glass.js" defer></script>
+<script src="../shared/js/parts.js" defer></script>
 <script src="../shared/js/tracker.js" defer></script>
 <script src="../shared/js/quote.js" defer></script>
 <script src="../shared/js/chat.js" defer></script>

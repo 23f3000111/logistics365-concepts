@@ -22,13 +22,8 @@
     return el;
   };
 
-  const ICONS = {
-    phone: 'M5.2 3.8h3.4l1.8 4.6-2.2 1.5a11.6 11.6 0 0 0 5.9 5.9l1.5-2.2 4.6 1.8v3.4a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.2 6a2 2 0 0 1 2-2.2z',
-    wa: 'M4 20l1.3-4.1A8.2 8.2 0 1 1 8.4 19zM8.6 8.4c.3 3.6 3.4 6.7 7 7l1-1.7-2.3-1.3-1 .9a6.6 6.6 0 0 1-2.6-2.6l.9-1L10.3 7.4z',
-    close: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', check: 'M5 12.6l4.4 4.4L19 7.4', search: 'M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6zM15.8 15.8L20 20', swap: 'M7 4v14M4 15l3 3 3-3M17 20V6M14 9l3-3 3 3', pin: 'M12 21s-6.8-6-6.8-11.2a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21zM12 12.2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-    mail: 'M3.6 6h16.8v12H3.6zM4.2 7l7.8 5.8L19.800 7', doc: 'M6.500 3.500h7.500l3.500 3.500v13.500h-11zM14 3.500V7h3.500M9 12h6M9 15.500h6', clock: 'M12 20.500a8.500 8.500 0 1 0 0-17 8.500 8.500 0 0 0 0 17zM12 7.200V12l3.200 2', send: 'M4.500 12L20 4.500 15.500 20l-3.700-6.200zM11.800 13.800L20 4.500', chat: 'M4 5.500h16v10.500H10l-4.500 4v-4H4z', trash: 'M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7', copy: 'M8.500 8.500h11v11h-11zM5 15.500h-.500v-11h11V5', menu: 'M4 8h16M4 16h16', down: 'M6 9.500l6 6 6-6', next: 'M9.500 6l6 6-6 6', cube: 'M12 3.500l7.500 4.200v8.600L12 20.500l-7.500-4.200V7.700zM4.500 7.700L12 12l7.500-4.300M12 12v8.500', sun: 'M12 16.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21', user: 'M12 11.500a3.700 3.700 0 1 0 0-7.400 3.700 3.700 0 0 0 0 7.400zM4.800 20c.8-3.700 3.700-5.700 7.200-5.700s6.400 2 7.200 5.700', play: 'M8 5.500v13l10.500-6.500z', download: 'M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 19.500h14',
-  };
-  L3.glyph = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name] || ''}"/></svg>`;
+  /* line icons come from icons.js */
+  L3.glyph = (name) => `<svg viewBox="0 0 256 256" fill="currentColor"><path d="${(L3.ico || {})[name] || ''}"/></svg>`;
   L3.icon = (name, cls) => { const w = document.createElement('span'); w.className = 'ic' + (cls ? ' ' + cls : ''); w.setAttribute('aria-hidden', 'true'); w.innerHTML = L3.glyph(name); return w; };
 
   /* Storage that never throws (private windows, blocked site data). store lasts, tab carries things from page to page and ends with the visit. */

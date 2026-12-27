@@ -1,13 +1,13 @@
-/* Page behaviour both concepts share: loading the 3D world, smooth scrolling, moving between pages, the navigation bar, the call-back form. */
+/* Page behaviour both concepts share: loading the 3D container, smooth scrolling, moving between pages, the navigation bar, the call-back form. */
 (() => {
   const L3 = window.L3, { $, $$, h, icon } = L3, root = document.documentElement;
   L3.page = document.body.dataset.page;
 
-  /* ---------------------------------------------------------------- 3D: two large scripts, fetched once and only when needed */
+  /* ---------------------------------------------------------------- 3D: one large script, fetched once and only when needed */
   let world = null; const script = (src) => new Promise((ok, no) => { const s = h('script', { src, on: { load: ok, error: () => no(new Error('Could not load ' + src)) } }); document.head.append(s); });
   /* the first canvas asks for the context the 3D will use, so the graphics chip is only started once */
   L3.webgl = (c) => { if (L3._gl == null) { try { L3._gl = !!(c || document.createElement('canvas')).getContext('webgl2', { alpha: true, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); } catch (e) { L3._gl = false; } } return L3._gl; };
-  L3.world = (c) => (world = world || (L3.webgl(c) ? Promise.all([script(L3.asset('models/kit.js')), script(L3.asset('js/world.js'))]).then(() => window.L365World) : Promise.reject(new Error('No WebGL here'))));
+  L3.world = (c) => (world = world || (L3.webgl(c) ? script(L3.asset('js/pack.js')).then(() => window.L365Pack) : Promise.reject(new Error('No WebGL here'))));
   /* run f once the page itself has been drawn and its opening move is over */
   L3.painted = (f, wait = 700) => { let on = false; const go = () => { if (!on) { on = true; setTimeout(() => L3.idle(f), wait); } }; try { new PerformanceObserver((l, o) => { if (l.getEntriesByName('first-contentful-paint').length) { o.disconnect(); go(); } }).observe({ type: 'paint', buffered: true }); } catch (e) { /* the timer below will do */ } setTimeout(go, 2600); };
   /* run once when an element is about to be seen */
@@ -52,8 +52,8 @@
     const go = () => L3.emit('arrive'); if (!root.classList.contains('is-in')) return go(); if (!L3.cover || L3.calm()) { undo(); return go(); } const fonts = document.fonts ? Promise.race([document.fonts.ready, new Promise((k) => setTimeout(k, 260))]) : Promise.resolve();
     fonts.then(() => requestAnimationFrame(() => requestAnimationFrame(() => { Promise.resolve(L3.cover.in(L3.from)).then(() => { if (!leaving) undo(); }); setTimeout(go, 90); })));
   };
-  /* on the web, a page with 3D asks for the two large files at once but behind everything else, so they are on their way while the page itself appears */
-  if (/^http/.test(location.protocol) && $('canvas') && !(navigator.connection && navigator.connection.saveData)) ['js/world.js', 'models/kit.js'].forEach((f) => document.head.append(h('link', { rel: 'prefetch', as: 'script', href: L3.asset(f) })));
+  /* on the web, the quote page asks for the 3D at once but behind everything else, so it is on its way while the page itself appears */
+  if (/^http/.test(location.protocol) && $('#q-pack') && !(navigator.connection && navigator.connection.saveData)) document.head.append(h('link', { rel: 'prefetch', as: 'script', href: L3.asset('js/pack.js') }));
   /* on the web, the next page is fetched as soon as the pointer rests on its link */
   if (/^http/.test(location.protocol)) { const got = new Set([here]), want = (e) => { const a = e.target.closest && e.target.closest('a[href]'), u = a && !a.target && mine(a); if (!u || got.has(file(u.pathname))) return; got.add(file(u.pathname)); document.head.append(h('link', { rel: 'prefetch', href: u.origin + u.pathname })); }; for (const t of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(t, want, { passive: true }); }
 
@@ -64,9 +64,9 @@
   L3.on('quote:set', (q) => { if (L3.page !== 'quote') L3.go(L3.quoteUrl(q)); });
   L3.on('service:open', (id) => { const s = L3.service(id); if (s) L3.go(s.page + '.html'); });
 
-  /* ---------------------------------------------------------------- the bar. A drop of liquid marks the page you are on, runs to the link you
+  /* ---------------------------------------------------------------- the bar. A line marks the page you are on, runs to the link you
      point at and comes back. The bar folds away going down and returns going up. */
-  L3.nav = (nav, { time } = {}) => {
+  L3.nav = (nav) => {
     const wrap = $('nav', nav), links = $$('a', wrap), now = links.find((a) => a.classList.contains('is-on')) || null, drop = h('span.nav-d', { 'aria-hidden': 'true' }); wrap.prepend(drop); let at = null, mega = null, k = 0;
     const put = (a, jump) => { if (at) at.classList.remove('is-lit'); at = a; if (!a || !wrap.offsetWidth) { drop.style.opacity = 0; return; } a.classList.add('is-lit'); const c = a.nextElementSibling, w = a.offsetWidth + (c && c.matches('.nav-c') ? c.offsetWidth : 0); if (jump) drop.style.transition = 'none'; drop.style.opacity = 1; drop.style.transform = `translateX(${a.offsetLeft}px)`; drop.style.width = w + 'px'; if (jump) { drop.offsetWidth; drop.style.transition = ''; } };
     const before = L3.from && links.find((a) => a.getAttribute('href') === L3.from) || null; put(before || now, true); if (before && before !== now) requestAnimationFrame(() => requestAnimationFrame(() => put(now))); /* it starts where you came from */
@@ -78,16 +78,28 @@
 
     /* every service, one move away from any page */
     const more = $('.nav-c', wrap); if (!more) return; more.append(icon('down'));
-    const head = more.previousElementSibling, box = h('div.mega', { id: 'mega', role: 'group', 'aria-label': 'Services', hidden: true }, L3.services.map((s) => { const p = s.page + '.html'; return h('a', { href: p, 'aria-current': here === p ? 'page' : null }, [L3.i3d(s.id, null), h('span', [h('b', s.name), time ? h('small', time(s.id)) : null])]); })); nav.append(box); let t = 0;
+    const head = more.previousElementSibling, box = h('div.mega', { id: 'mega', role: 'group', 'aria-label': 'Services', hidden: true }, L3.services.map((s) => { const p = s.page + '.html'; return h('a', { href: p, 'aria-current': here === p ? 'page' : null }, [icon(s.id), h('span', [h('b', s.name), h('small', s.line)])]); })); nav.append(box); let t = 0;
     mega = { open: false, show() { clearTimeout(t); if (mega.open) return; mega.open = true; box.hidden = false; const n = nav.getBoundingClientRect(); box.style.left = Math.max(0, Math.min(head.getBoundingClientRect().left - n.left - 26, n.width - box.offsetWidth)) + 'px'; box.classList.add('is-open'); more.setAttribute('aria-expanded', 'true'); }, hide() { clearTimeout(t); if (!mega.open) return; mega.open = false; box.classList.remove('is-open'); more.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!mega.open) box.hidden = true; }, 260); if (!wrap.matches(':hover')) put(now); } };
     const soon = (f, ms) => (e) => { if (e.pointerType === 'touch') return; clearTimeout(t); t = setTimeout(f, ms); }; [head, more, box].forEach((n) => { n.addEventListener('pointerenter', soon(mega.show, 110)); n.addEventListener('pointerleave', soon(mega.hide, 240)); });
     L3.on('leave', () => { clearTimeout(t); mega.hide(); }); more.addEventListener('click', () => (mega.open ? mega.hide() : mega.show())); box.addEventListener('click', (e) => { if (e.target.closest('a')) mega.hide(); }); document.addEventListener('pointerdown', (e) => { if (mega.open && !nav.contains(e.target)) mega.hide(); });
     nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.open) { const inside = box.contains(document.activeElement); mega.hide(); if (inside) more.focus(); } }); nav.addEventListener('focusout', (e) => { const n = e.relatedTarget; if (mega.open && n && !box.contains(n) && n !== more && n !== head) mega.hide(); });
-    more.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); mega.show(); $('a', box).focus(); } }); box.addEventListener('keydown', (e) => { const a = $$('a', box), i = a.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key]; if (!d) return; e.preventDefault(); const n = a[i + d]; if (n) n.focus(); else if (d < 0) more.focus(); });
+    more.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); mega.show(); $('a', box).focus(); } }); box.addEventListener('keydown', (e) => { const a = $$('a', box), i = a.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 2, ArrowUp: -2 }[e.key]; if (!d) return; e.preventDefault(); const n = a[i + d]; if (n) n.focus(); else if (d < 0) more.focus(); });
   };
 
   /* headings rise line by line, once. Nothing else on the page fades in. */
   L3.rise = (sel) => { if (!window.gsap || !window.SplitText || L3.calm()) return; const cover = root.classList.contains('is-in'), up = (el) => cover || el.getBoundingClientRect().top > innerHeight; /* never something already in plain sight */ document.fonts.ready.then(() => $$(sel).filter(up).forEach((el) => { L3.near(el, () => { const s = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'none' }); gsap.from(s.lines, { yPercent: 108, duration: 1.05, stagger: .09, ease: 'expo.out', onComplete: () => s.revert() }); }, '0px 0px -12% 0px'); })); };
+
+  /* photographs open like a door as they come into view, once */
+  L3.shots = (sel) => { if (L3.calm() || !('IntersectionObserver' in window)) return; const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { o.unobserve(e.target); e.target.classList.add('is-in'); } }), { rootMargin: '0px 0px -10% 0px' }); $$(sel).forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * .9) return; el.classList.add('sh'); o.observe(el); }); };
+
+  /* the comparison of road, rail, sea and air: sample time and price for two tonnes, worked out like everything else */
+  L3.compare = (el) => {
+    const F = L3.freight, c = L3.cargo[0], P = L3.places, cell = (t, kids) => h('td', { data: { t } }, kids);
+    el.append(h('thead', h('tr', ['', 'Best for', 'Sample route', 'Time', 'Guide price'].map((t) => (t ? h('th', { scope: 'col' }, t) : h('td'))))), h('tbody', L3.modes.map((m) => { const pieces = F.guess(c.piece, m.id === 'air' ? 300 : 9000), all = F.options({ kind: c.id, from: m.from, to: m.to, pieces, stack: true }), o = all.find((x) => x.id === m.pick) || all.find((x) => x.mode === m.id); if (!o) return null; return h('tr', [h('th', { scope: 'row' }, [L3.i3d(m.id, 104), m.name]), cell('Best for', m.best), cell('Sample route', `${P[m.from].name} to ${P[m.to].name}, ${m.id === 'air' ? '300 kg' : '9 tonnes'}`), cell('Time', L3.days(o)), cell('Guide price', h('a', { href: L3.quoteUrl({ kind: c.id, from: m.from, to: m.to, kg: Math.round(F.totals(pieces).kg), pick: o.id }) }, L3.span(o, 'USD')))]); }).filter(Boolean)));
+  };
+
+  /* questions that open one at a time */
+  L3.asks = (el) => $$('details', el).forEach((d, i, all) => d.addEventListener('toggle', () => { if (d.open) all.forEach((x) => { if (x !== d) x.open = false; }); }));
 
   /* ---------------------------------------------------------------- sample routes on a service page. The same maths as the calculator, and each one opens there. */
   L3.runs = (el, s) => {
@@ -98,6 +110,34 @@
       return h('a.rn', { href: L3.quoteUrl({ kind: c.id, from, to, kg: Math.round(t.kg), size: r.piece ? [r.piece.l, r.piece.w, r.piece.h].join('x') : null, pick: id }) }, [h('b', all(0) ? P[to].name : all(1) ? P[from].name : `${P[from].name} to ${P[to].name}`), h('span', how), h('span.num', L3.days(o)), h('b.num', L3.span(o, 'USD'))]);
     };
     el.append(h('h2', r.title), ...r.list.map(row).filter(Boolean), h('p.rn-n', `Sample times and prices for ${t.pcs === 1 ? 'one' : t.pcs} ${c.unit[t.pcs === 1 ? 0 : 1]}, ${L3.num(t.kg)} kg. Pick a route to change the load.`));
+  };
+
+  /* ---------------------------------------------------------------- the quick tools on the home page: follow a number, price a load, ask a question */
+  L3.quick = ({ track, quote, ask }) => {
+    const opts = (s, v) => { Object.entries(L3.places).forEach(([k, q]) => s.append(h('option', { value: k }, q.name))); s.value = v; };
+    const f = L3.trackForm(track, (r) => { if (!r.bad) L3.emit('track:go', r.n.id); }); $$('[data-try]').forEach((b) => b.addEventListener('click', () => f.run(b.dataset.try)));
+    if (quote) { opts($('#c-from'), 'mombasa'); opts($('#c-to'), 'kampala'); quote.addEventListener('submit', (e) => { e.preventDefault(); const k = $('#c-kind'); L3.emit('quote:set', { kind: k ? k.value : null, from: $('#c-from').value, to: $('#c-to').value, kg: Math.max(1, parseFloat($('#c-kg').value) || 0) }); }); }
+    if (ask) ask.addEventListener('submit', (e) => { e.preventDefault(); const i = $('#c-ask'), t = i.value.trim(); if (!t) return i.focus(); i.value = ''; L3.emit('chat:open', t); }); return f;
+  };
+
+  /* ---------------------------------------------------------------- the tracking page: a map, and a card that turns from a search box into the shipment. pad(wide) is the room the card takes from the map. */
+  L3.trackPage = ({ pad, small }) => {
+    const el = $('#map'), card = $('#tk-card'), out = $('#tk-out'), zoom = $('.tk-z'), wide = () => innerWidth > 760, P = L3.places, map = L3.map(el, { pad: () => pad(wide(), card) }); map.home(0);
+    const samples = () => { const d = h('div'); L3.samples(d, (ref) => tf.run(ref)); return h('div.tk-s', ['Sample shipments:', d]); }, more = (t, kids) => h('details.tk-more', { on: { toggle: () => L3.reach(card) } }, [h('summary', t), ...kids]);
+    const show = (r) => {
+      if (r.bad) { out.replaceChildren(samples()); return; } zoom.hidden = true; if (!wide()) L3.goto(card, { offset: -76, focus: false });
+      if (r.none) { out.replaceChildren(h('div.tk-r', [h('h2', 'Not one of the samples'), h('p.t2', `${r.none} Client service can check it by hand.`), h('div.tk-a', [L3.btn('lg--fill', { href: r.wa, target: '_blank', rel: 'noopener' }, [icon('wa'), 'Ask client service'])])]), samples()); L3.reach(card); map.home(1200); return; }
+      const s = r.s; history.replaceState(null, '', '#' + s.ref); out.replaceChildren(h('div.tk-r', [h('h2', s.now), h('p.due', L3.due(s)), h('p.t2', `${s.cargo}. ${P[s.from].name} to ${P[s.to].name}, ${s.mode.toLowerCase()}.`), L3.bands(s.at), L3.steps(s), more('Shipment details', [L3.facts(s)]), more('Documents', [L3.docs(s)]), h('div.tk-a', [L3.btn('lg--fill', { href: L3.trackWa(s), target: '_blank', rel: 'noopener' }, [icon('wa'), 'Ask about this shipment'])])])); card.scrollTop = 0; L3.reach(card);
+      map.ship(s).then(() => { if (s.legs.length < 2 || !map.box) return; zoom.hidden = false; const t = h('div.tb', { role: 'radiogroup', 'aria-label': 'Map view' }, [h('button', { type: 'button', role: 'radio', data: { v: 'all' } }, 'Whole trip'), h('button', { type: 'button', role: 'radio', data: { v: 'now' } }, 'Where it is now')]); zoom.replaceChildren(t); L3.tabs(t, { attr: 'aria-checked', pick: (v) => map.go(v === 'now' ? map.here : map.box, 1300) }); });
+    };
+    const tf = L3.trackForm($('#tk-form'), show); out.replaceChildren(samples()); if (small) tf.input.placeholder = 'Shipment number';
+    const asked = () => { const n = decodeURIComponent(location.hash.slice(1)); if (n) tf.run(n, true); return !!n; }; addEventListener('hashchange', asked); L3.on('track:go', (n) => { if (n) tf.run(n); }); L3.on('arrive', () => setTimeout(() => { if (!asked() && !L3.touch()) tf.input.focus({ preventScroll: true }); }, L3.calm() ? 0 : 260));
+  };
+
+  /* ---------------------------------------------------------------- the quote page: the calculator, and the container it packs */
+  L3.quotePage = () => {
+    let pack = null, last = null; const slot = (id) => $('#q-' + id); L3.q = L3.quote(Object.fromEntries(['kind', 'route', 'units', 'pieces', 'extras', 'weights', 'say', 'ccy', 'options', 'done', 'bar'].map((k) => [k, slot(k)]).concat([['at', $('#options')]])), { pack: (...a) => { last = a; if (pack) pack.update(...a); }, onset: () => L3.goto(document.body) });
+    const c = slot('pack'), flat = (e) => { console.info('No 3D container here:', e && e.message); c.remove(); $('.pk').classList.add('is-flat'); }; L3.painted(() => L3.near($('.pk'), () => L3.world(c).then((W) => W.packing(c, { calm: L3.calm(), pad: innerWidth > 760 ? [30, 80] : [40, 0] })).then((v) => { pack = L3.hero = v; if (last) v.update(...last); }).catch(flat), '500px'), 260);
   };
 
   /* ---------------------------------------------------------------- a filled-in form says what the live site would do next, and that this one sends nothing */
