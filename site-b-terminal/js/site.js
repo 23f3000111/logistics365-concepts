@@ -13,12 +13,22 @@
 
   const PAGE = {
     home() {
-      /* ---- the yard: one scene for each part of the business. Pick one and it slides over the last, while the trucks keep driving. */
-      const scenes = $$('.yd-s'), tabs = $$('.yd-t button'), link = $('.yd-l'), PG = { road: 'road', sea: 'sea', air: 'air', store: 'store' }; let on = 'road', yard = null, seen = true;
-      const play = () => yard && yard[seen && !calm ? 'play' : 'stop']();
-      const pick = (id, focus) => { if (id === on) return; const was = on; on = id; scenes.forEach((s) => { s.classList.toggle('is-was', s.dataset.v === was); s.classList.toggle('is-on', s.dataset.v === id); }); tabs.forEach((b) => { const y = b.dataset.v === id; b.setAttribute('aria-selected', y); b.tabIndex = y ? 0 : -1; if (y && focus) b.focus(); }); const s = L3.service(PG[id]); link.href = s.page + '.html'; $('span', link).textContent = s.name; $('img', scenes.find((q) => q.dataset.v === id)).loading = 'eager'; };
-      tabs.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener('click', () => pick(b.dataset.v)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].dataset.v, true); } }); });
-      L3.painted(() => { yard = L365Yard($('.yd-c'), 'img/yard/', { calm }); scenes.forEach((s) => { $('img', s).loading = 'eager'; }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }).observe($('.yd')); }, 250); L3.hero = { stop() { seen = false; play(); }, start() { seen = true; play(); } };
+      /* ---- one moving scene for each service. Pick one and it is drawn over the last: the trucks give way to ships, the ships to aircraft. Each starts at its first picture */
+      const stage = $('.yd'), scenes = $$('.yd-s'), tabs = $$('.yd-t button'), link = $('.yd-l'), made = {}; let on = 'road', seen = true, timer = 0;
+      const slot = (id) => scenes.find((s) => s.dataset.v === id), make = (id) => { if (!made[id]) { made[id] = L365Yard(slot(id), 'img/yard/', id, { calm }); $('img', slot(id)).loading = 'eager'; } return made[id]; }, play = () => Object.keys(made).forEach((id) => made[id][seen && id === on ? 'play' : 'stop']());
+      const pick = (id, focus) => {
+        if (id === on) return; const was = on, y = make(id); on = id; y.reset(); scenes.forEach((s) => { s.classList.toggle('is-was', s.dataset.v === was); s.classList.toggle('is-on', s.dataset.v === id); });
+        tabs.forEach((b) => { const sel = b.dataset.v === id; b.setAttribute('aria-selected', sel); b.tabIndex = sel ? 0 : -1; if (sel && focus) b.focus(); }); const s = L3.service(id); link.href = s.page + '.html'; $('span', link).textContent = s.name;
+        if (seen) y.play(); clearTimeout(timer); timer = setTimeout(() => { scenes.forEach((q) => q.classList.remove('is-was')); play(); }, calm ? 0 : 1100);   /* the last scene keeps moving until it is covered */
+      };
+      tabs.forEach((b, i) => { b.tabIndex = i ? -1 : 0; b.addEventListener('click', () => pick(b.dataset.v)); b.addEventListener('pointerenter', () => make(b.dataset.v)); b.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length].dataset.v, true); } }); });
+      L3.painted(() => {
+        /* the scenes nobody has asked for yet are fetched one by one, after the first is running; a phone gets only their first pictures until it asks */
+        const few = small || (navigator.connection && navigator.connection.saveData);
+        make('road').ready.then(() => { play(); if (few) return L3.idle(() => scenes.forEach((s) => { $('img', s).loading = 'eager'; })); ['sea', 'air', 'store'].reduce((p, id) => p.then(() => new Promise((go) => L3.idle(() => make(id).ready.then(go)))), Promise.resolve()); });
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }).observe(stage);
+      }, 250);
+      L3.hero = { stop() { seen = false; play(); }, start() { seen = true; play(); } }; L3.yard = { made, pick, get on() { return on; } };
       if (!calm && window.gsap && !document.documentElement.classList.contains('is-in')) gsap.from('.yd-p > *', { y: 18, autoAlpha: 0, duration: .8, stagger: .07, ease: 'power3.out', clearProps: 'all' });
 
       /* ---- the four vehicles come in from the side they drive from */
